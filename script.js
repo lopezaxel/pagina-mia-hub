@@ -316,6 +316,68 @@
     });
   });
 
+  /* -------------------- ELEGÍ TU CAMINO: panel activo + mano que apunta -------------------- */
+  // Los paneles son enlaces reales: sin JS siguen funcionando. Esto suma el estado "activo" (atenúa a los demás)
+  // y gira la mano para que la punta del dedo apunte al panel que el visitante mira (mouse, teclado o toque).
+  safe('pick', () => {
+    const stage = $('#pickStage');
+    const list = $('.pick-list');
+    if (!stage || !list) return;
+    const panels = $$('.pick-panel', list);
+    const hand = $('#pickHand');
+    const clip = hand && hand.parentElement;
+    const wide = window.matchMedia('(min-width: 861px)');
+    const num = (value, fallback) => {
+      const parts = (value || fallback).split(' ').map(Number);
+      return parts.length === 2 && parts.every(Number.isFinite) ? parts : fallback.split(' ').map(Number);
+    };
+    const [tipX, tipY] = hand ? num(hand.dataset.tip, '0.824 0.211') : [0, 0];
+    const [pivX, pivY] = hand ? num(hand.dataset.pivot, '0.02 0.9') : [0, 0];
+    if (hand) hand.style.transformOrigin = `${pivX * 100}% ${pivY * 100}%`;
+
+    // Gira y escala la mano alrededor de la muñeca hasta que la punta del dedo cae sobre el borde izquierdo del panel.
+    const aim = (index, touching) => {
+      if (!hand) return;
+      stage.classList.toggle('is-touch', touching);
+      if (!wide.matches) { hand.style.removeProperty('--hr'); hand.style.removeProperty('--hs'); return; }
+      const li = panels[index].parentElement;
+      const c = clip.getBoundingClientRect();
+      const r = li.getBoundingClientRect();
+      const hx = c.left + hand.offsetLeft, hy = c.top + hand.offsetTop;
+      const hw = hand.offsetWidth, hh = hand.offsetHeight;
+      const px = hx + pivX * hw, py = hy + pivY * hh;
+      const dx1 = hx + tipX * hw - px, dy1 = hy + tipY * hh - py;
+      const dx2 = r.left - (touching ? 4 : 30) - px, dy2 = r.top + r.height / 2 - py;
+      const turn = (Math.atan2(dy2, dx2) - Math.atan2(dy1, dx1)) * 180 / Math.PI;
+      const scale = Math.min(1.25, Math.max(0.8, Math.hypot(dx2, dy2) / Math.hypot(dx1, dy1)));
+      hand.style.setProperty('--hr', `${turn.toFixed(2)}deg`);
+      hand.style.setProperty('--hs', scale.toFixed(3));
+    };
+
+    let current = -1;
+    const setActive = index => {
+      current = index;
+      panels.forEach((p, i) => p.classList.toggle('is-active', i === index));
+      list.classList.toggle('has-active', index >= 0);
+      aim(index >= 0 ? index : 0, index >= 0);
+    };
+    panels.forEach((panel, i) => {
+      panel.addEventListener('pointerenter', () => setActive(i));
+      panel.addEventListener('pointerdown', () => setActive(i));
+      panel.addEventListener('focus', () => setActive(i));
+    });
+    list.addEventListener('pointerleave', () => setActive(-1));
+    list.addEventListener('focusout', e => { if (!list.contains(e.relatedTarget)) setActive(-1); });
+
+    // La posición de reposo depende del ancho y de la tipografía: se recalcula al cargar y al redimensionar.
+    const rest = () => aim(current >= 0 ? current : 0, current >= 0);
+    rest();
+    window.addEventListener('load', rest);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(rest);
+    let timer;
+    window.addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(rest, 120); });
+  });
+
   /* -------------------- RETRATO DEL HERO: profundidad con el mouse + chispas -------------------- */
   safe('hero', () => {
     const art = $('#heroArt');
