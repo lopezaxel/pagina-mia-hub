@@ -112,6 +112,20 @@
     if (yearEl) yearEl.textContent = new Date().getFullYear();
   });
 
+  /* -------------------- SLIDESHOW ABOUT -------------------- */
+  safe('aboutSlider', () => {
+    const imgs = $$('.photo-stack img');
+    if (imgs.length < 2) return;
+    let idx = 0;
+    imgs[0].classList.add('is-active');
+    if (reduceMotion) return;
+    setInterval(() => {
+      imgs[idx].classList.remove('is-active');
+      idx = (idx + 1) % imgs.length;
+      imgs[idx].classList.add('is-active');
+    }, 4000);
+  });
+
   /* -------------------- CONTADORES -------------------- */
   safe('contadores', () => {
     const counters = $$('[data-count]');
