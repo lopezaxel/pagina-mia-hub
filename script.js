@@ -397,9 +397,9 @@
       }, { passive: true });
     }
 
-    // Chispas que salen del anillo central (coordenadas relativas al retrato).
+    // Chispas que salen de donde el androide toca el holograma (coordenadas relativas a la imagen).
     const ctx = sparks ? sparks.getContext('2d') : null;
-    const CORE = { x: 0.492, y: 0.52 };
+    const CORE = { x: 0.706, y: 0.604 };
     const MAX = window.innerWidth < 860 ? 34 : 70;
     let size = 0;
     let dots = [];

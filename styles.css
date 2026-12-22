@@ -217,37 +217,32 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 .hero-art {
   --px: 0; --py: 0;
   position: absolute; z-index: 0; pointer-events: none;
-  right: -3vw; top: 50%; transform: translateY(-50%);
-  width: min(58vw, 92svh, 980px); aspect-ratio: 1;
+  /* Grande y apoyada a la derecha: el tercio izquierdo de la imagen es negro y queda bajo el texto. */
+  right: -6vw; top: 54%; transform: translateY(-50%);
+  width: min(78vw, 125svh, 1400px); aspect-ratio: 1;
   perspective: 1200px;
   /* El fondo de la imagen es negro puro: con "screen" desaparece contra el hero.
      Va acá (y no más adentro) porque este contenedor ya es un contexto de apilado. */
   mix-blend-mode: screen;
 }
+/* Notebooks chicas: el texto ocupa más ancho, así que la escena se corre a la derecha para no quedar detrás del párrafo. */
+@media (min-width: 861px) and (max-width: 1200px) { .hero-art { right: -11vw; width: min(74vw, 125svh); } }
 .art-float { position: absolute; inset: 0; animation: bob 8s ease-in-out infinite; }
 .art-stage {
   position: absolute; inset: 0; overflow: hidden; will-change: transform;
+  /* La escena llega hasta los bordes (escritorio, ventanas): se funde para que no se vea el cuadrado. */
+  -webkit-mask-image: linear-gradient(to right, transparent 8%, #000 34%, #000 94%, transparent 100%), linear-gradient(to bottom, transparent 2%, #000 16%, #000 76%, transparent 96%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 8%, #000 34%, #000 94%, transparent 100%), linear-gradient(to bottom, transparent 2%, #000 16%, #000 76%, transparent 96%);
+  mask-composite: intersect;
   transform: translate3d(calc(var(--px) * 14px), calc(var(--py) * 10px), 0) rotateY(calc(var(--px) * -3.5deg)) rotateX(calc(var(--py) * 2.5deg));
 }
 .art-img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.art-core, .art-rays { position: absolute; left: 49.2%; top: 52%; border-radius: 50%; mix-blend-mode: screen; transform: translate(-50%, -50%); }
-.art-core { width: 34%; aspect-ratio: 1; background: radial-gradient(circle, rgba(255, 70, 50, 0.55) 0%, rgba(255, 40, 30, 0.18) 38%, transparent 68%); animation: core 3.2s ease-in-out infinite; }
-.art-rays {
-  width: 72%; aspect-ratio: 1; animation: spinrays 70s linear infinite;
-  background: repeating-conic-gradient(from 0deg, rgba(255, 90, 70, 0.2) 0 1.2deg, transparent 1.2deg 11.25deg);
-  -webkit-mask-image: radial-gradient(circle, #000 4%, transparent 62%); mask-image: radial-gradient(circle, #000 4%, transparent 62%);
-}
-/* Franja de luz que recorre los circuitos: color-dodge solo ilumina lo que ya es claro. */
-.art-sweep {
-  position: absolute; top: 0; bottom: 0; left: 0; width: 45%; mix-blend-mode: color-dodge;
-  background: linear-gradient(100deg, transparent 0%, rgba(255, 85, 60, 0.8) 50%, transparent 100%);
-  transform: translateX(-120%) skewX(-12deg); animation: sweep 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
+.art-core { position: absolute; left: 70.6%; top: 60.4%; border-radius: 50%; mix-blend-mode: screen; transform: translate(-50%, -50%); }
+.art-core { width: 20%; aspect-ratio: 1; background: radial-gradient(circle, rgba(255, 70, 50, 0.55) 0%, rgba(255, 40, 30, 0.18) 38%, transparent 68%); animation: core 3.2s ease-in-out infinite; }
 .art-sparks { position: absolute; inset: 0; width: 100%; height: 100%; transform: translate3d(calc(var(--px) * 26px), calc(var(--py) * 18px), 0); }
 @keyframes bob { 50% { transform: translateY(-12px); } }
 @keyframes core { 50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.6; } }
-@keyframes spinrays { to { transform: translate(-50%, -50%) rotate(360deg); } }
-@keyframes sweep { 0% { transform: translateX(-120%) skewX(-12deg); } 55%, 100% { transform: translateX(290%) skewX(-12deg); } }
 .hero-title .line { display: block; overflow: hidden; padding-block: 0.04em; }
 .hero-title .line > span { display: block; }
 /* En escritorio cada línea del título es una sola línea. Con la tipografía de reemplazo (más ancha) se partían en dos,
@@ -716,7 +711,13 @@ h1, h2, h3, h4, p, figure { margin: 0; }
   .hero-copy { max-width: none; }
   .hero-art {
     position: relative; order: -1; right: auto; top: auto; transform: none;
-    width: min(100%, 560px); margin: -0.5rem auto -3.2rem;
+    /* La escena ocupa los dos tercios derechos de la imagen: se agranda y se corre a la izquierda
+       para que Axel y el androide llenen el ancho; el techo y el escritorio quedan bajo el fundido. */
+    width: 140%; max-width: none; margin: -20vw 0 -24vw -34%;
+  }
+  .art-stage {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 30%, #000 94%, transparent 100%), linear-gradient(to bottom, transparent 8%, #000 26%, #000 70%, transparent 88%);
+    mask-image: linear-gradient(to right, transparent 0, #000 30%, #000 94%, transparent 100%), linear-gradient(to bottom, transparent 8%, #000 26%, #000 70%, transparent 88%);
   }
 
   .nav-toggle { display: flex; }
