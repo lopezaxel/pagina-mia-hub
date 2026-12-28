@@ -28,7 +28,7 @@
   <link rel="preload" href="public/assets/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="public/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=22" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
   <script type="application/ld+json">
@@ -85,11 +85,10 @@
 
       <nav class="nav-links" id="navLinks" aria-label="Principal">
         <a href="#sobre-mi">Sobre mí</a>
-        <a href="#apps">Apps a medida</a>
-        <a href="#capacitacion">Capacitación</a>
+        <a href="#apps">Apps</a>
+        <a href="#capacitacion">Equipos</a>
         <a href="#seminarios">Seminarios</a>
-        <a href="#caeia">CAEIA</a>
-        <a href="#contacto" class="nav-cta">Contacto</a>
+        <a href="#contacto" class="nav-cta">Arrancamos</a>
       </nav>
 
       <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
@@ -100,77 +99,42 @@
 
   <main id="contenido">
 
+    <!-- ==================== 1 · INTRO: tu logo y vos ==================== -->
+
     <!-- ==================== HERO ==================== -->
     <div class="hero-wrap">
       <section id="hero" class="hero">
         <div class="hero-glow" aria-hidden="true"></div>
+        <!-- Globo de puntos rojos que gira (lo dibuja script.js); sin JS queda solo el brillo de fondo -->
+        <canvas class="hero-globe" id="heroGlobe" aria-hidden="true"></canvas>
 
         <div class="wrap hero-grid">
           <div class="hero-copy">
             <p class="chip chip--live"><i></i>Salta, Argentina · Inteligencia Artificial para negocios</p>
             <h1 class="hero-title">
-              <span class="line"><span>La IA ya está</span></span>
-              <span class="line"><span>en los negocios.</span></span>
-              <span class="line line--red"><span>¿En el tuyo</span></span>
-              <span class="line line--hl"><span>también?</span></span>
+              <span class="line"><span>Tu competencia</span></span>
+              <span class="line"><span>ya está</span></span>
+              <span class="line line--red"><span>integrando I.A.…</span></span>
+              <span class="line line--hl"><span>¿Y vos?</span></span>
             </h1>
-            <p class="hero-lead">
-              Los negocios que usan IA venden más, atienden mejor y pierden menos tiempo. <strong>Axel López</strong> te lleva por el camino que más te conviene.
-            </p>
-            <div class="hero-cta">
-              <a href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20que%20me%20desarrolles%20una%20aplicaci%C3%B3n.%20Mi%20negocio%20es%20___%20y%20necesito%20resolver%20___." target="_blank" rel="noopener" class="btn btn--red magnet">
-                <svg class="ico"><use href="#i-wa"/></svg>Quiero una app a medida
-              </a>
-              <a href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20soy%20___%20de%20___.%20Tengo%20un%20equipo%20de%20___%20personas%20y%20quiero%20capacitaci%C3%B3n%20en%20IA." target="_blank" rel="noopener" class="btn btn--ghost magnet">
-                <svg class="ico"><use href="#i-wa"/></svg>Quiero capacitar a mi equipo
-              </a>
-            </div>
-            <div class="hero-nums" aria-label="Trayectoria">
-              <div class="hero-num"><b data-count="10" data-prefix="+">+10</b><span>seminarios dados</span></div>
-              <div class="hero-num"><b data-count="5">5</b><span>apps en uso real</span></div>
-              <div class="hero-num"><b data-count="1">1</b><span>SaaS en producción</span></div>
-            </div>
           </div>
         </div>
 
-        <!-- Axel y un androide trabajando juntos sobre un panel holográfico rojo -->
-        <div class="hero-art" id="heroArt">
-          <div class="art-float">
-            <div class="art-stage">
-              <img class="art-img" src="public/assets/opt/hero-robot-1400.webp"
-                   srcset="public/assets/opt/hero-robot-800.webp 800w, public/assets/opt/hero-robot-1400.webp 1400w"
-                   sizes="(max-width: 860px) 100vw, 56vw" width="1400" height="1400"
-                   alt="Axel Lopez trabajando junto a un androide que señala un panel holográfico rojo con gráficos y datos" fetchpriority="high" decoding="async" />
-              <span class="art-core" aria-hidden="true"></span>
-            </div>
-            <canvas class="art-sparks" id="artSparks" aria-hidden="true"></canvas>
-          </div>
-        </div>
       </section>
 
-      <!-- Banda en movimiento -->
-      <div class="band" aria-hidden="true">
-        <div class="band-track">
-          <span>Agentes de IA</span><svg class="ico"><use href="#i-star"/></svg>
-          <span>Automatizaciones</span><svg class="ico"><use href="#i-star"/></svg>
-          <span>Apps a medida</span><svg class="ico"><use href="#i-star"/></svg>
-          <span>Capacitación en IA</span><svg class="ico"><use href="#i-star"/></svg>
-          <span>Seminarios</span><svg class="ico"><use href="#i-star"/></svg>
-        </div>
-      </div>
     </div>
 
-    <!-- ==================== SOBRE MÍ (claro) ==================== -->
-    <section id="sobre-mi" class="sec sec--bone slant">
+    <!-- ==================== 1 · INTRO: vos (claro) ==================== -->
+    <section id="sobre-mi" class="sec sec--bone">
       <div class="wrap about">
         <div class="about-photo" data-reveal>
           <div class="photo-frame">
             <div class="photo-stack">
               <img src="public/assets/opt/1775610847649.webp" width="900" height="1100" alt="Axel Lopez frente a una pantalla con su nombre" loading="lazy" decoding="async" />
-              <img src="public/assets/opt/about-seminario-escenario.jpg" width="900" height="1100" alt="Axel Lopez presentando en un seminario de IA" loading="lazy" decoding="async" />
-              <img src="public/assets/opt/about-seminario-publico.jpg" width="900" height="1100" alt="Axel Lopez dando una charla sobre IA con el público" loading="lazy" decoding="async" />
-              <img src="public/assets/opt/about-clase.jpg" width="900" height="1100" alt="Axel Lopez enseñando IA en un aula con alumnos" loading="lazy" decoding="async" />
-              <img src="public/assets/opt/about-agentes.jpg" width="1600" height="1200" alt="Axel Lopez presentando sobre agentes de IA" loading="lazy" decoding="async" />
+              <img src="public/assets/opt/about-seminario-escenario-900.webp" width="900" height="1100" alt="Axel Lopez presentando en un seminario de IA" loading="lazy" decoding="async" />
+              <img src="public/assets/opt/about-seminario-publico-900.webp" width="900" height="1100" alt="Axel Lopez dando una charla sobre IA con el público" loading="lazy" decoding="async" />
+              <img src="public/assets/opt/about-clase-900.webp" width="900" height="1100" alt="Axel Lopez enseñando IA en un aula con alumnos" loading="lazy" decoding="async" />
+              <img src="public/assets/opt/about-agentes-900.webp" width="1600" height="1200" alt="Axel Lopez presentando sobre agentes de IA" loading="lazy" decoding="async" />
             </div>
           </div>
           <svg class="badge-spin" viewBox="0 0 200 200" aria-hidden="true">
@@ -182,76 +146,32 @@
         </div>
 
         <div class="about-text">
-          <p class="eyebrow" data-reveal>Tu experto en IA</p>
           <h2 class="h2" data-reveal>Axel Lopez. <em>El experto en IA que te lleva de la mano.</em></h2>
-          <p class="lead" data-reveal>
-            Tanto si necesitás <strong>aprender a usar la IA</strong> como si querés <strong>implementar sistemas que trabajen por tu negocio</strong>, hay un camino para tu caso.
-          </p>
-          <ul class="stats" data-reveal>
-            <li><b data-count="10" data-prefix="+">+10</b><span>seminarios y cursos de IA dados en Salta</span></li>
-            <li><b data-count="5">5</b><span>proyectos en uso real con demo en video</span></li>
-            <li><b data-count="1">1</b><span>SaaS propio con clientes activos en producción</span></li>
-          </ul>
         </div>
       </div>
     </section>
 
-    <!-- ==================== ELEGÍ TU CAMINO (oscuro) ==================== -->
-    <section id="servicios" class="sec sec--ink slant pick" aria-labelledby="pickTitle" data-play>
-      <div class="pick-glow" aria-hidden="true"></div>
-      <div class="wrap">
-        <p class="eyebrow center" data-reveal>Tres formas de trabajar juntos</p>
-        <h2 class="h2 center" id="pickTitle" data-reveal>Elegí por dónde <em>empezar</em></h2>
-        <p class="lead center" data-reveal>La IA se aprovecha distinto según lo que necesitás. Elegí la que más se parezca.</p>
-
-        <div class="pick-stage" id="pickStage">
-          <!-- Mano robot: decorativa (aria-hidden). El JS la gira para apuntar con el dedo al panel activo. data-tip = punta del dedo,
-               data-pivot = muñeca, ambos como fracción de la imagen. -->
-          <div class="pick-hand-clip" aria-hidden="true">
-            <div class="pick-hand" id="pickHand" data-tip="0.824 0.211" data-pivot="0.02 0.9">
-              <img src="public/assets/opt/mano-ia-1000.webp"
-                   srcset="public/assets/opt/mano-ia-640.webp 640w, public/assets/opt/mano-ia-1000.webp 1000w"
-                   sizes="(max-width: 860px) 84vw, 740px" width="1000" height="1251" alt="" loading="lazy" decoding="async" />
-              <span class="pick-tip"></span>
-            </div>
-          </div>
-          <ul class="pick-list">
-            <li>
-              <a class="pick-panel" href="#apps">
-                <span class="pick-n" aria-hidden="true">01</span>
-                <span class="pick-body">
-                  <strong>Apps de IA a medida</strong>
-                  <span>Un sistema con IA que trabaja por tu negocio, hecho para cómo vos trabajás.</span>
-                </span>
-                <svg class="ico pick-go" aria-hidden="true"><use href="#i-arrow"/></svg>
-              </a>
-            </li>
-            <li>
-              <a class="pick-panel" href="#capacitacion">
-                <span class="pick-n" aria-hidden="true">02</span>
-                <span class="pick-body">
-                  <strong>Capacitación en Inteligencia Artificial</strong>
-                  <span>Que tu equipo use la IA en su trabajo real, con práctica y seguimiento.</span>
-                </span>
-                <svg class="ico pick-go" aria-hidden="true"><use href="#i-arrow"/></svg>
-              </a>
-            </li>
-            <li>
-              <a class="pick-panel" href="#seminarios">
-                <span class="pick-n" aria-hidden="true">03</span>
-                <span class="pick-body">
-                  <strong>Seminario de IA</strong>
-                  <span>Una charla presencial de 2 horas para tu comunidad, colegio o institución.</span>
-                </span>
-                <svg class="ico pick-go" aria-hidden="true"><use href="#i-arrow"/></svg>
-              </a>
-            </li>
-          </ul>
+    <!-- ==================== 2 · TAREAS: la frase se repite sola mientras scrolleás ==================== -->
+    <section class="moment moment--echo" id="tareas" data-moment aria-labelledby="tareasTitle">
+      <div class="moment-pin">
+        <div class="wrap moment-inner">
+          <h2 class="moment-title" id="tareasTitle">
+            <span class="echo-lead">Todos los días repetís</span>
+            <span class="echo">
+              <span class="echo-line">las mismas tareas…</span>
+              <span class="echo-ghost" aria-hidden="true">las mismas tareas…</span>
+              <span class="echo-ghost" aria-hidden="true">las mismas tareas…</span>
+              <span class="echo-ghost" aria-hidden="true">las mismas tareas…</span>
+              <span class="echo-ghost" aria-hidden="true">las mismas tareas…</span>
+              <span class="echo-ghost" aria-hidden="true">las mismas tareas…</span>
+            </span>
+          </h2>
+          <p class="moment-after">Hasta que una IA las hace <em>por vos.</em></p>
         </div>
       </div>
     </section>
 
-    <!-- ==================== POR QUÉ AHORA (oscuro) ==================== -->
+    <!-- ==================== 2 · TAREAS: el chip con todo conectado ==================== -->
     <section id="por-que-ia" class="sec sec--ink slant why">
       <div class="why-glow" aria-hidden="true"></div>
       <div class="wrap why-grid">
@@ -316,237 +236,204 @@
 
         <!-- Derecha: títulos y texto -->
         <div class="why-head">
-          <p class="eyebrow" data-reveal>Por qué ahora</p>
-          <h2 class="h2 why-title" data-reveal>Mientras vos lo hacés a mano, <em>otros ya lo automatizaron</em></h2>
-          <p class="lead" data-reveal>
-            Cuatro razones para no esperar más.
-          </p>
+          <h2 class="h2 why-title" data-reveal>Una IA en el centro, <em>todo tu negocio conectado</em></h2>
         </div>
 
         <div class="why-body">
-          <ul class="why-list">
-            <li class="why-item" data-reveal>
-              <span class="why-ico"><svg class="ico"><use href="#i-bolt"/></svg></span>
-              <div><b>Tu competencia ya automatizó</b><span>Las tareas que hacés a mano hoy, otros ya las delegaron a sistemas de IA.</span></div>
-            </li>
-            <li class="why-item" data-reveal>
-              <span class="why-ico"><svg class="ico"><use href="#i-bot"/></svg></span>
-              <div><b>Atienden clientes mientras dormís</b><span>Un agente de IA responde, agenda y vende las 24 horas. ¿El tuyo ya lo hace?</span></div>
-            </li>
-            <li class="why-item" data-reveal>
-              <span class="why-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-              <div><b>Cada mes sin IA te cuesta</b><span>Horas perdidas, clientes sin respuesta y ventas que se van a quien sí tiene el sistema.</span></div>
-            </li>
-            <li class="why-item" data-reveal>
-              <span class="why-ico"><svg class="ico"><use href="#i-db"/></svg></span>
-              <div><b>El que tiene los datos, gana</b><span>Tu competidor ya sabe qué vende, cuándo y a quién. ¿Vos tenés esa visión?</span></div>
-            </li>
-          </ul>
-
-          <p class="why-fear" data-reveal>La IA no es una moda. Es un cambio permanente — y cada mes sin usarla es un mes que tu competencia te saca ventaja.</p>
-
           <div class="why-cta" data-reveal>
-            <a href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20sumar%20IA%20a%20mi%20negocio.%20Mi%20negocio%20es%20___%20y%20me%20gustar%C3%ADa%20resolver%20___." target="_blank" rel="noopener" class="btn btn--red btn--lg magnet"><svg class="ico"><use href="#i-wa"/></svg>No me quedo atrás — quiero IA en mi negocio</a>
-            <a href="#apps" class="btn btn--ghost btn--lg magnet">Ver sistemas que ya funcionan</a>
+            <a href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20sumar%20IA%20a%20mi%20negocio.%20Mi%20negocio%20es%20___%20y%20me%20gustar%C3%ADa%20resolver%20___." target="_blank" rel="noopener" class="btn btn--red btn--lg magnet"><svg class="ico"><use href="#i-wa"/></svg>Quiero esto en mi negocio</a>
+            <a href="#apps" class="btn btn--ghost btn--lg magnet">Ver apps funcionando</a>
           </div>
         </div>
 
       </div>
     </section>
 
-    <!-- ==================== APPS A MEDIDA (oscuro) ==================== -->
-    <section id="apps" class="sec sec--ink slant">
-      <div class="apps-glow" aria-hidden="true"></div>
+    <!-- ==================== 3 · APPS: las demos pasan de costado mientras bajás ==================== -->
+    <section id="apps" class="apps-pan cut-top" data-pan aria-labelledby="appsTitle">
+      <div class="pan-pin">
+        <div class="apps-glow" aria-hidden="true"></div>
+        <div class="wrap pan-head">
+          <h2 class="moment-title moment-title--md" id="appsTitle"><span>¿Y si tu negocio</span> <span>tuviera su <em>propia app?</em></span></h2>
+          <p class="lead">Dale play: todas están funcionando hoy.</p>
+        </div>
+        <div class="pan-viewport">
+          <div class="pan-track">
+            <article class="glass tilt p-card">
+              <button class="p-media" type="button" data-loom="c15c88543ce643698965d30ea5ff19d0" data-ratio="1440/900" data-title="Aula Virtual FIEL" aria-label="Ver la demo: Aula Virtual FIEL">
+                <img src="public/assets/opt/demo-aula.webp" width="960" height="720" alt="" loading="lazy" decoding="async" />
+                <span class="play"><svg class="ico"><use href="#i-arrow"/></svg></span>
+              </button>
+              <div class="p-body">
+                <div class="p-tags"><span>Plataforma</span><span>Educación</span></div>
+                <h4>Aula Virtual FIEL</h4>
+                <p>Cursos y alumnos online, en su propia plataforma.</p>
+                <span class="pill">En uso real</span>
+              </div>
+            </article>
+
+            <article class="glass tilt p-card">
+              <button class="p-media" type="button" data-loom="5eeee04618e54b5c9e99341e3de5e9d4" data-ratio="1440/852" data-title="Luna, agente de IA" aria-label="Ver la demo: Luna, agente de IA">
+                <img src="public/assets/opt/demo-luna.webp" width="960" height="720" alt="" loading="lazy" decoding="async" />
+                <span class="play"><svg class="ico"><use href="#i-arrow"/></svg></span>
+              </button>
+              <div class="p-body">
+                <div class="p-tags"><span>Agente IA</span><span>Voz</span><span>Demo</span></div>
+                <h4>Luna, agente de IA</h4>
+                <p>Agenda turnos sola por WhatsApp, con voz, las 24 hs.</p>
+              </div>
+            </article>
+
+            <article class="glass tilt p-card">
+              <button class="p-media" type="button" data-loom="0c13f32e8a894d979f479a3d4357f287" data-ratio="1440/900" data-title="App de Certificados Masivos" aria-label="Ver la demo: App de Certificados Masivos">
+                <img src="public/assets/opt/demo-certificados.webp" width="960" height="720" alt="" loading="lazy" decoding="async" />
+                <span class="play"><svg class="ico"><use href="#i-arrow"/></svg></span>
+              </button>
+              <div class="p-body">
+                <div class="p-tags"><span>Automatización</span><span>Certificados</span></div>
+                <h4>App de Certificados Masivos</h4>
+                <p>De uno por uno en Canva a todos juntos, en un clic.</p>
+              </div>
+            </article>
+
+            <article class="glass tilt p-card">
+              <button class="p-media" type="button" data-loom="4d34dcf10eca4a1490cf5cce7823b178" data-ratio="1440/674" data-title="Super Profesor IA" aria-label="Ver la demo: Super Profesor IA">
+                <img src="public/assets/opt/demo-profesor.webp" width="960" height="720" alt="" loading="lazy" decoding="async" />
+                <span class="play"><svg class="ico"><use href="#i-arrow"/></svg></span>
+              </button>
+              <div class="p-body">
+                <div class="p-tags"><span>Eventos</span><span>Juego</span><span>Gemini</span></div>
+                <h4>Super Profesor IA</h4>
+                <p>Un agente que conduce un juego en vivo con el público.</p>
+              </div>
+            </article>
+
+            <article class="glass tilt p-card">
+              <button class="p-media" type="button" data-loom="5cb64bdb77894683aec5765529b500d2" data-ratio="1440/900" data-title="Filtrador de Repuestos PRO" aria-label="Ver la demo: Filtrador de Repuestos PRO">
+                <img src="public/assets/opt/demo-repuestos.webp" width="960" height="720" alt="" loading="lazy" decoding="async" />
+                <span class="play"><svg class="ico"><use href="#i-arrow"/></svg></span>
+              </button>
+              <div class="p-body">
+                <div class="p-tags"><span>Excel</span><span>Listas de precios</span></div>
+                <h4>Filtrador de Repuestos PRO</h4>
+                <p>33.000 repuestos filtrados en un clic.</p>
+                <span class="pill">En uso real</span>
+              </div>
+            </article>
+
+            <article class="glass tilt p-card cc-card" id="caeia">
+              <div class="cc-media" aria-hidden="true">
+                <span class="cc-badge"><svg class="ico"><use href="#i-bolt"/></svg>Mi producto</span>
+                <b>CAEIA</b>
+                <span class="cc-sub">Facturación electrónica con IA</span>
+              </div>
+              <div class="p-body">
+                <div class="p-tags"><span>SaaS</span><span>AFIP</span><span>Agente IA</span></div>
+                <h4>CAEIA, sin entrar a ARCA</h4>
+                <p>Facturas reales al AFIP. La IA revisa antes de emitir.</p>
+                <a class="cc-link" href="https://caeia.app" target="_blank" rel="noopener">Ver caeia.app<svg class="ico"><use href="#i-arrow"/></svg></a>
+                <span class="pill">Clientes activos</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="apps-tail">
+      <div class="wrap center" data-reveal>
+        <a href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20que%20me%20desarrolles%20una%20aplicaci%C3%B3n.%20Mi%20negocio%20es%20___%20y%20necesito%20resolver%20___." target="_blank" rel="noopener" class="btn btn--red btn--lg magnet">
+          <svg class="ico"><use href="#i-wa"/></svg>Contame tu caso y te respondo con una propuesta
+        </a>
+      </div>
+    </div>
+
+    <!-- ==================== 4 · EQUIPO: capacitaciones (rojo) ==================== -->
+    <section id="capacitacion" class="sec sec--red slant" aria-labelledby="equipoTitle">
+      <div class="red-grain" aria-hidden="true"></div>
       <div class="wrap">
-        <p class="eyebrow center" data-reveal>Implementación · Apps y sistemas con IA</p>
-        <h2 class="h2 center" data-reveal>Un sistema con IA que <em>trabaja por tu negocio</em></h2>
-        <p class="lead center" data-reveal>
-          Detectamos qué tarea repetitiva te quita tiempo y construimos la solución que la automatiza.
-        </p>
-
-        <h3 class="h3 center" data-reveal>Lo que ya <em>funciona</em></h3>
-
-        <div class="projects">
-          <article class="glass tilt p-card p-lg" data-reveal>
-            <button class="p-media" type="button" data-loom="c15c88543ce643698965d30ea5ff19d0" data-ratio="1440/900" data-title="Aula Virtual FIEL" aria-label="Ver la demo: Aula Virtual FIEL">
-              <img src="public/assets/opt/demo-aula.webp" width="960" height="720" alt="" loading="lazy" decoding="async" />
-              <span class="play"><svg class="ico"><use href="#i-arrow"/></svg></span>
-            </button>
-            <div class="p-body">
-              <div class="p-tags"><span>Plataforma</span><span>Educación</span></div>
-              <h4>Aula Virtual FIEL</h4>
-              <p>La Fundación FIEL necesitaba gestionar cursos y alumnos online. Hoy tiene su propia plataforma educativa.</p>
-              <span class="pill">En uso real</span>
-            </div>
-          </article>
-
-          <article class="glass tilt p-card p-sm" data-reveal>
-            <button class="p-media" type="button" data-loom="5eeee04618e54b5c9e99341e3de5e9d4" data-ratio="1440/852" data-title="Luna, agente de IA" aria-label="Ver la demo: Luna, agente de IA">
-              <img src="public/assets/opt/demo-luna.webp" width="960" height="720" alt="" loading="lazy" decoding="async" />
-              <span class="play"><svg class="ico"><use href="#i-arrow"/></svg></span>
-            </button>
-            <div class="p-body">
-              <div class="p-tags"><span>Agente IA</span><span>Voz</span><span>Demo</span></div>
-              <h4>Luna, agente de IA</h4>
-              <p>Una cosmética atendía reservas por WhatsApp manualmente. Luna las agenda sola, con voz, las 24 horas.</p>
-            </div>
-          </article>
-
-          <article class="glass tilt p-card p-sm" data-reveal>
-            <button class="p-media" type="button" data-loom="0c13f32e8a894d979f479a3d4357f287" data-ratio="1440/900" data-title="App de Certificados Masivos" aria-label="Ver la demo: App de Certificados Masivos">
-              <img src="public/assets/opt/demo-certificados.webp" width="960" height="720" alt="" loading="lazy" decoding="async" />
-              <span class="play"><svg class="ico"><use href="#i-arrow"/></svg></span>
-            </button>
-            <div class="p-body">
-              <div class="p-tags"><span>Automatización</span><span>Certificados</span></div>
-              <h4>App de Certificados Masivos</h4>
-              <p>Antes se generaban certificados uno por uno en Canva. Ahora se arman todos juntos, en lote.</p>
-            </div>
-          </article>
-
-          <article class="glass tilt p-card p-sm" data-reveal>
-            <button class="p-media" type="button" data-loom="4d34dcf10eca4a1490cf5cce7823b178" data-ratio="1440/674" data-title="Super Profesor IA" aria-label="Ver la demo: Super Profesor IA">
-              <img src="public/assets/opt/demo-profesor.webp" width="960" height="720" alt="" loading="lazy" decoding="async" />
-              <span class="play"><svg class="ico"><use href="#i-arrow"/></svg></span>
-            </button>
-            <div class="p-body">
-              <div class="p-tags"><span>Eventos</span><span>Juego</span><span>Gemini</span></div>
-              <h4>Super Profesor IA</h4>
-              <p>Los seminarios necesitaban una dinámica interactiva. Este agente conduce un juego en vivo entre el público durante los eventos.</p>
-            </div>
-          </article>
-
-          <article class="glass tilt p-card p-sm" data-reveal>
-            <button class="p-media" type="button" data-loom="5cb64bdb77894683aec5765529b500d2" data-ratio="1440/900" data-title="Filtrador de Repuestos PRO" aria-label="Ver la demo: Filtrador de Repuestos PRO">
-              <img src="public/assets/opt/demo-repuestos.webp" width="960" height="720" alt="" loading="lazy" decoding="async" />
-              <span class="play"><svg class="ico"><use href="#i-arrow"/></svg></span>
-            </button>
-            <div class="p-body">
-              <div class="p-tags"><span>Excel</span><span>Listas de precios</span></div>
-              <h4>Filtrador de Repuestos PRO</h4>
-              <p>Una empresa filtraba a mano listas de más de 33.000 repuestos. Hoy el resultado sale en un clic.</p>
-              <span class="pill">En uso real</span>
-            </div>
-          </article>
+        <h2 class="moment-title wipe center" data-play id="equipoTitle"><span>Tu equipo puede</span> <span>hacer <em>mucho más…</em></span></h2>
+        <div class="proof-row">
+          <figure class="proof proof--tall" data-reveal>
+            <img src="public/assets/opt/about-clase-900.webp" width="900" height="1851" alt="Axel Lopez enseñando IA en un aula con alumnos" loading="lazy" decoding="async" />
+            <figcaption>Clases con práctica real</figcaption>
+          </figure>
+          <figure class="proof" data-reveal>
+            <img src="public/assets/opt/img20260508153916529mfnr.webp" width="1400" height="1054" alt="Seminario gratuito de IA organizado por la Fundación FIEL y la municipalidad de Cafayate" loading="lazy" decoding="async" />
+            <figcaption>Fundación FIEL · Cafayate</figcaption>
+          </figure>
+          <figure class="proof" data-reveal>
+            <img src="public/assets/opt/img20260424163252080.webp" width="1400" height="788" alt="Axel Lopez con estudiantes durante la dinámica del Super Profesor IA" loading="lazy" decoding="async" />
+            <figcaption>Aprender jugando con IA</figcaption>
+          </figure>
         </div>
 
-        <div class="center sec-cta" data-reveal>
-          <a href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20que%20me%20desarrolles%20una%20aplicaci%C3%B3n.%20Mi%20negocio%20es%20___%20y%20necesito%20resolver%20___." target="_blank" rel="noopener" class="btn btn--red btn--lg magnet">
-            <svg class="ico"><use href="#i-wa"/></svg>Contame tu caso y te respondo con una propuesta
+        <div class="offer-row">
+          <a class="offer magnet" href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20soy%20___%20de%20___.%20Tengo%20un%20equipo%20de%20___%20personas%20y%20quiero%20capacitarlos%20en%20___." target="_blank" rel="noopener" data-reveal>
+            <span><b>Capacitación a equipos</b><small>Varias sesiones, adaptadas a tu sector</small></span>
+            <svg class="ico"><use href="#i-wa"/></svg>
+          </a>
+          <a class="offer magnet" href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20me%20interesa%20el%20curso%20de%20IA.%20Soy%20___%20y%20quiero%20aprender%20___." target="_blank" rel="noopener" data-reveal>
+            <span><b>Curso de IA</b><small>2 meses, unas 6 clases con seguimiento</small></span>
+            <svg class="ico"><use href="#i-wa"/></svg>
           </a>
         </div>
       </div>
+
+
     </section>
 
-    <!-- ==================== CAPACITACIÓN (rojo) ==================== -->
-    <section id="capacitacion" class="sec sec--red slant">
-      <div class="red-grain" aria-hidden="true"></div>
-      <div class="wrap">
-        <p class="eyebrow eyebrow--light center" data-reveal>Capacitación · Aprendé IA</p>
-        <h2 class="h2 h2--light center" data-reveal>La IA que no aprendés, <em>la usa tu competencia</em></h2>
-        <p class="lead lead--light center" data-reveal>
-          Tu equipo puede empezar a usar IA esta semana. Dos formatos según lo que necesitás. ¿Buscás una charla puntual? Mirá los <a href="#seminarios" class="lead-link">seminarios</a>.
-        </p>
-
-        <div class="formats formats--two">
-
-          <article class="format-card" data-reveal>
-            <span class="format-card-num" aria-hidden="true">1</span>
-            <span class="format-tag">Formato 1</span>
-            <h3>Capacitación a equipos</h3>
-            <p class="format-for">Para empresas que quieren que su equipo incorpore la IA en su trabajo real.</p>
-            <ul class="format-list">
-              <li>Varias sesiones, contenido adaptado al sector</li>
-              <li>Nivel 1: usar Claude, ChatGPT o Gemini en el día a día</li>
-              <li>Nivel 2: crear mini apps y automatizaciones propias</li>
-            </ul>
-            <a href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20soy%20___%20de%20___.%20Tengo%20un%20equipo%20de%20___%20personas%20y%20quiero%20capacitarlos%20en%20___." target="_blank" rel="noopener" class="btn btn--red magnet">Contame de tu equipo<svg class="ico"><use href="#i-arrow"/></svg></a>
-          </article>
-
-          <article class="format-card" data-reveal>
-            <span class="format-card-num" aria-hidden="true">2</span>
-            <span class="format-tag">Formato 2</span>
-            <h3>Curso estructurado</h3>
-            <p class="format-for">Para personas o grupos que quieren aprender IA en un período definido.</p>
-            <ul class="format-list">
-              <li>2 meses, ~6 clases con seguimiento</li>
-              <li>Google AI Studio, Claude, automatizaciones con IA</li>
-              <li>Ya lo ejecuté con Fundación FIEL + Universy</li>
-            </ul>
-            <a href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20me%20interesa%20el%20curso%20de%20IA.%20Soy%20___%20y%20quiero%20aprender%20___." target="_blank" rel="noopener" class="btn btn--red magnet">Anotate o consultá<svg class="ico"><use href="#i-arrow"/></svg></a>
-          </article>
-
+    <!-- ==================== 5 · SEMINARIOS: la foto se enfoca mientras bajás (el pico de la página) ==================== -->
+    <section class="moment moment--focus cut-top" id="ver" data-moment aria-labelledby="verTitle">
+      <div class="moment-pin">
+        <div class="focus-media">
+          <!-- Las tres fotos se alternan (script.js); la primera es la que se enfoca al llegar. -->
+          <img class="focus-sharp fs-1 is-active" src="public/assets/opt/sem-axel-1920.webp"
+               srcset="public/assets/opt/sem-axel-1100.webp 1100w, public/assets/opt/sem-axel-1920.webp 1920w"
+               sizes="100vw" width="1920" height="1081" alt="Axel Lopez con micrófono hablando entre el público durante un seminario de IA" loading="lazy" decoding="async" />
+          <img class="focus-sharp fs-2" src="public/assets/opt/sem-axel-2-1920.webp"
+               srcset="public/assets/opt/sem-axel-2-1100.webp 1100w, public/assets/opt/sem-axel-2-1920.webp 1920w"
+               sizes="100vw" width="1920" height="1084" alt="Axel Lopez sonriendo con el micrófono durante un seminario de IA en la Municipalidad de Coronel Moldes" loading="lazy" decoding="async" />
+          <img class="focus-sharp fs-3" src="public/assets/opt/sem-axel-3-1920.webp"
+               srcset="public/assets/opt/sem-axel-3-1100.webp 1100w, public/assets/opt/sem-axel-3-1920.webp 1920w"
+               sizes="100vw" width="1920" height="1079" alt="Axel Lopez señalando al público mientras explica durante un seminario de IA" loading="lazy" decoding="async" />
+          <img class="focus-blur" src="public/assets/opt/sem-axel-blur.webp" width="480" height="270" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         </div>
-
-        <div class="seminar-cta" data-reveal>
-          <div>
-            <h3>No esperes a que tu competencia capacite primero.</h3>
-            <p>Escribime y en 24 hs tenés una propuesta. Sin compromiso.</p>
-          </div>
-          <a href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20soy%20___%20de%20___.%20Tengo%20un%20equipo%20de%20___%20personas%20y%20quiero%20capacitaci%C3%B3n%20en%20IA." target="_blank" rel="noopener" class="btn btn--ink btn--lg magnet">Quiero capacitar a mi equipo<svg class="ico"><use href="#i-arrow"/></svg></a>
+        <div class="focus-shade" aria-hidden="true"></div>
+        <div class="wrap moment-inner">
+          <h2 class="moment-title" id="verTitle"><span class="f1">Hay cosas que se entienden</span> <span class="f2">recién cuando <em>las ves…</em></span></h2>
         </div>
       </div>
-
-
     </section>
 
-    <!-- ==================== SEMINARIOS (oscuro) ==================== -->
+    <!-- ==================== 5 · SEMINARIOS: vos en los seminarios ==================== -->
     <section id="seminarios" class="sec sec--ink slant">
       <div class="wrap">
-        <p class="eyebrow center" data-reveal>Seminarios · Charlas presenciales</p>
-        <h2 class="h2 center" data-reveal>Una charla de IA <em>pensada para quien te escucha</em></h2>
-        <p class="lead center" data-reveal>
-          Cambio el contenido según el público. Es el mismo punto de partida, la IA, con ejemplos que le sirven a cada grupo.
-        </p>
-
         <ul class="sem-facts" data-reveal aria-label="Cómo son mis seminarios">
           <li><svg class="ico"><use href="#i-star"/></svg>Presencial</li>
           <li><svg class="ico"><use href="#i-star"/></svg>Unas 2 horas</li>
-          <li><svg class="ico"><use href="#i-star"/></svg>Demo en vivo con herramientas reales</li>
+          <li><svg class="ico"><use href="#i-star"/></svg>Demo en vivo</li>
         </ul>
 
-        <div class="formats">
-
-          <article class="format-card aud" data-reveal>
-            <span class="format-card-num" aria-hidden="true">1</span>
-            <span class="format-tag">Público general</span>
-            <h3>Personas, comercios y equipos</h3>
-            <p class="format-for">Para cámaras de comercio, empresas y comunidad en general.</p>
-            <ul class="format-list">
-              <li>Las tendencias de la IA y cómo funcionan sus herramientas</li>
-              <li>Para qué se usa hoy y cómo aplicarla en tu trabajo o negocio</li>
-              <li>Ya lo di en la Cámara de Comercio</li>
-            </ul>
-            <a href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20soy%20___%20de%20___%20%28instituci%C3%B3n%20%2F%20empresa%29.%20Queremos%20organizar%20un%20seminario%20de%20IA%20para%20p%C3%BAblico%20general." target="_blank" rel="noopener" class="btn btn--red magnet">Sumame a tu evento<svg class="ico"><use href="#i-arrow"/></svg></a>
-          </article>
-
-          <article class="format-card aud" data-reveal>
-            <span class="format-card-num" aria-hidden="true">2</span>
-            <span class="format-tag">Estudiantes</span>
-            <h3>Últimos años de secundaria</h3>
-            <p class="format-for">Para jóvenes de 17 y 18 años que ya usan IA.</p>
-            <ul class="format-list">
-              <li>Que existen leyes: qué se puede hacer con la IA y qué no</li>
-              <li>El uso correcto para estudiar y aprovecharla en lo educativo</li>
-              <li>Y también cómo jugar y divertirse con la IA</li>
-            </ul>
-            <a href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20soy%20___%20del%20colegio%20___.%20Queremos%20un%20seminario%20de%20IA%20para%20los%20estudiantes%20de%20los%20%C3%BAltimos%20a%C3%B1os." target="_blank" rel="noopener" class="btn btn--red magnet">Llevalo a mi colegio<svg class="ico"><use href="#i-arrow"/></svg></a>
-          </article>
-
-          <article class="format-card aud" data-reveal>
-            <span class="format-card-num" aria-hidden="true">3</span>
-            <span class="format-tag">Fuerzas de seguridad</span>
-            <h3>Policía y seguridad</h3>
-            <p class="format-for">Para quienes trabajan en la calle y en la oficina.</p>
-            <ul class="format-list">
-              <li>La IA aplicada directamente a las tareas del día a día de la fuerza</li>
-              <li>Casos de uso pensados para el trabajo policial</li>
-              <li>Ya lo di en la Policía de Salta, en General Güemes</li>
-            </ul>
-            <a href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20soy%20___%20de%20___.%20Queremos%20organizar%20un%20seminario%20de%20IA%20para%20una%20fuerza%20de%20seguridad." target="_blank" rel="noopener" class="btn btn--red magnet">Consultar para mi fuerza<svg class="ico"><use href="#i-arrow"/></svg></a>
-          </article>
-
-        </div>
+        <ul class="aud-tiles">
+          <li data-reveal>
+            <a class="aud-tile" href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20soy%20___%20de%20___%20%28instituci%C3%B3n%20%2F%20empresa%29.%20Queremos%20organizar%20un%20seminario%20de%20IA%20para%20p%C3%BAblico%20general." target="_blank" rel="noopener">
+              <img src="public/assets/opt/captura-de-pantalla-2026-05-27-014556.webp" width="1400" height="796" alt="Auditorio lleno en un seminario de IA" loading="lazy" decoding="async" />
+              <span class="aud-label"><b>Público general</b><small>Comercios, empresas y comunidad</small></span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a class="aud-tile" href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20soy%20___%20del%20colegio%20___.%20Queremos%20un%20seminario%20de%20IA%20para%20los%20estudiantes%20de%20los%20%C3%BAltimos%20a%C3%B1os." target="_blank" rel="noopener">
+              <img src="public/assets/opt/img20260424163247733.webp" width="1400" height="788" alt="Estudiantes de secundaria en un seminario de IA" loading="lazy" decoding="async" />
+              <span class="aud-label"><b>Colegios</b><small>Últimos años de secundaria</small></span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a class="aud-tile" href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20soy%20___%20de%20___.%20Queremos%20organizar%20un%20seminario%20de%20IA%20para%20una%20fuerza%20de%20seguridad." target="_blank" rel="noopener">
+              <img src="public/assets/opt/img-20260409-wa0021.webp" width="1280" height="720" alt="Axel Lopez presentando ante la Policía de Salta" loading="lazy" decoding="async" />
+              <span class="aud-label"><b>Fuerzas de seguridad</b><small>Policía de Salta</small></span>
+            </a>
+          </li>
+        </ul>
       </div>
 
       <div class="reel" data-reveal>
@@ -575,8 +462,7 @@
       <div class="wrap">
         <div class="police-head" data-reveal>
           <span class="badge-solid"><svg class="ico"><use href="#i-star"/></svg>Seminario exclusivo</span>
-          <h3 class="h2">Policía <em>de Salta</em></h3>
-          <p class="lead center">Seminario de Inteligencia Artificial para fuerzas de seguridad.</p>
+          <h3 class="h3">Policía <em>de Salta</em></h3>
         </div>
       </div>
 
@@ -601,84 +487,59 @@
 
     </section>
 
-    <!-- ==================== CAEIA (claro) ==================== -->
-    <section id="caeia" class="sec sec--bone slant">
+    <!-- ==================== 6 · CIERRE: la mano apunta al camino que elegís ==================== -->
+    <section id="contacto" class="sec sec--ink slant-top pick cierre" aria-labelledby="cierreTitle" data-play>
+      <div class="pick-glow" aria-hidden="true"></div>
       <div class="wrap">
-        <div class="caeia-intro">
-          <div class="caeia-badge" data-reveal><svg class="ico" style="fill:currentColor;stroke:none"><use href="#i-bolt"/></svg>Mi producto</div>
-          <p class="eyebrow center" data-reveal>CAEIA</p>
-          <h2 class="h2 center" data-reveal>Facturación electrónica con IA, <em>sin entrar a ARCA</em></h2>
-          <p class="lead center" data-reveal>
-            Facturas reales al AFIP, IA que previene errores, tus datos en un solo lugar. Sin instalaciones.
-          </p>
-        </div>
+        <h2 class="contact-title" id="cierreTitle" data-reveal>¿Arrancamos<span>?</span></h2>
+        <p class="lead center" data-reveal>Elegí tu camino. En 24 hs tenés una propuesta.</p>
 
-        <div class="caeia-features">
-          <article class="caeia-feat" data-reveal>
-            <span class="caeia-feat-ico"><svg class="ico" style="color:#fff"><use href="#i-form"/></svg></span>
-            <h3>Factura al AFIP desde el primer día</h3>
-            <p>Factura A, B y C con certificado de producción real. Sin software adicional, sin contador al lado.</p>
-          </article>
-          <article class="caeia-feat" data-reveal>
-            <span class="caeia-feat-ico"><svg class="ico" style="color:#fff"><use href="#i-bot"/></svg></span>
-            <h3>IA que previene errores</h3>
-            <p>El agente detecta inconsistencias antes de emitir y responde consultas de facturación por WhatsApp en lenguaje natural.</p>
-          </article>
-          <article class="caeia-feat" data-reveal>
-            <span class="caeia-feat-ico"><svg class="ico" style="color:#fff"><use href="#i-db"/></svg></span>
-            <h3>Tus datos en un solo lugar</h3>
-            <p>Clientes, facturas y comprobantes organizados automáticamente. Pensado para el dueño de negocio, no para el contador.</p>
-          </article>
+      <div class="pick-stage" id="pickStage">
+        <!-- Mano robot: decorativa (aria-hidden). El JS la gira para apuntar con el dedo al panel activo. data-tip = punta del dedo,
+             data-pivot = muñeca, ambos como fracción de la imagen. -->
+        <div class="pick-hand-clip" aria-hidden="true">
+          <div class="pick-hand" id="pickHand" data-tip="0.824 0.211" data-pivot="0.02 0.9">
+            <img src="public/assets/opt/mano-ia-1000.webp"
+                 srcset="public/assets/opt/mano-ia-640.webp 640w, public/assets/opt/mano-ia-1000.webp 1000w"
+                 sizes="(max-width: 860px) 84vw, 740px" width="1000" height="1251" alt="" loading="lazy" decoding="async" />
+            <span class="pick-tip"></span>
+          </div>
         </div>
-
-        <p class="caeia-proof" data-reveal>Clientes activos emitiendo facturas reales desde noviembre 2026.</p>
-
-        <div class="caeia-cta" data-reveal>
-          <a href="https://caeia.app" target="_blank" rel="noopener" class="btn btn--red btn--lg magnet"><svg class="ico"><use href="#i-arrow"/></svg>Ver CAEIA — caeia.app</a>
-        </div>
+        <ul class="pick-list">
+          <li>
+            <a class="pick-panel" href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20que%20me%20desarrolles%20una%20aplicaci%C3%B3n.%20Mi%20negocio%20es%20___%20y%20necesito%20resolver%20___." target="_blank" rel="noopener">
+              <span class="pick-n" aria-hidden="true">01</span>
+              <span class="pick-body">
+                <strong>Quiero una app a medida</strong>
+                <span>Un sistema con IA que trabaja por tu negocio, hecho para cómo vos trabajás.</span>
+              </span>
+              <svg class="ico pick-go" aria-hidden="true"><use href="#i-wa"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="pick-panel" href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20soy%20___%20de%20___.%20Tengo%20un%20equipo%20de%20___%20personas%20y%20quiero%20capacitaci%C3%B3n%20en%20IA." target="_blank" rel="noopener">
+              <span class="pick-n" aria-hidden="true">02</span>
+              <span class="pick-body">
+                <strong>Quiero capacitar a mi equipo</strong>
+                <span>Que tu equipo use la IA en su trabajo real, con práctica y seguimiento.</span>
+              </span>
+              <svg class="ico pick-go" aria-hidden="true"><use href="#i-wa"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="pick-panel" href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20soy%20de%20__%20(instituci%C3%B3n%20%2F%20empresa).%20Queremos%20organizar%20un%20seminario%20de%20IA%20para%20___." target="_blank" rel="noopener">
+              <span class="pick-n" aria-hidden="true">03</span>
+              <span class="pick-body">
+                <strong>Quiero un seminario de IA</strong>
+                <span>Una charla presencial de 2 horas para tu comunidad, colegio o institución.</span>
+              </span>
+              <svg class="ico pick-go" aria-hidden="true"><use href="#i-wa"/></svg>
+            </a>
+          </li>
+        </ul>
       </div>
-    </section>
 
-    <!-- ==================== CONTACTO (claro) ==================== -->
-    <section id="contacto" class="sec sec--bone slant-top contact">
-      <div class="wrap">
-        <p class="eyebrow center" data-reveal>El primer paso es simple</p>
-        <h2 class="contact-title" data-reveal>Hablemos<span>.</span></h2>
-
-        <div class="contact-cards">
-          <a class="c-card c-card--wa magnet" href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20que%20me%20desarrolles%20una%20aplicaci%C3%B3n.%20Mi%20negocio%20es%20___%20y%20necesito%20resolver%20___." target="_blank" rel="noopener" data-reveal>
-            <svg class="ico ico--xl"><use href="#i-wa"/></svg>
-            <div>
-              <span class="c-label">Apps, agentes y automatizaciones</span>
-              <span class="c-value">Quiero una app a medida</span>
-            </div>
-            <svg class="ico c-arrow"><use href="#i-arrow"/></svg>
-          </a>
-          <a class="c-card c-card--cap magnet" href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20soy%20___%20de%20___.%20Tengo%20un%20equipo%20de%20___%20personas%20y%20quiero%20capacitarlos%20en%20___." target="_blank" rel="noopener" data-reveal>
-            <svg class="ico ico--xl"><use href="#i-wa"/></svg>
-            <div>
-              <span class="c-label">Capacitación a equipos</span>
-              <span class="c-value">Quiero capacitar a mi equipo</span>
-            </div>
-            <svg class="ico c-arrow"><use href="#i-arrow"/></svg>
-          </a>
-          <a class="c-card c-card--wa magnet" href="https://wa.me/5493876855489?text=Hola%20Axel%2C%20soy%20de%20__%20(instituci%C3%B3n%20%2F%20empresa).%20Queremos%20organizar%20un%20seminario%20de%20IA%20para%20___." target="_blank" rel="noopener" data-reveal>
-            <svg class="ico ico--xl"><use href="#i-wa"/></svg>
-            <div>
-              <span class="c-label">Seminario institucional</span>
-              <span class="c-value">Quiero un seminario de IA</span>
-            </div>
-            <svg class="ico c-arrow"><use href="#i-arrow"/></svg>
-          </a>
-          <a class="c-card c-card--mail magnet" href="mailto:lopezaxelalejandro@gmail.com" data-reveal>
-            <svg class="ico ico--xl"><use href="#i-mail"/></svg>
-            <div>
-              <span class="c-label">Email</span>
-              <span class="c-value">lopezaxelalejandro@gmail.com</span>
-            </div>
-            <svg class="ico c-arrow"><use href="#i-arrow"/></svg>
-          </a>
-        </div>
+        <p class="cierre-mail" data-reveal>¿Preferís email? <a href="mailto:lopezaxelalejandro@gmail.com">lopezaxelalejandro@gmail.com</a></p>
       </div>
     </section>
 
@@ -691,7 +552,7 @@
         <a href="#hero" class="nav-logo" aria-label="NIKI Software, volver arriba">
           <span class="logo-text"><strong>NIKI</strong> SOFTWARE</span>
         </a>
-        <p class="footer-tag">La IA ya está acá. ¿Tu negocio también?</p>
+        <p class="footer-tag">Tu competencia ya está probando IA. ¿Y vos?</p>
         <div class="footer-social">
           <a href="https://www.instagram.com/axelopez.niki" target="_blank" rel="noopener" aria-label="Instagram de Axel Lopez"><svg class="ico"><use href="#i-ig"/></svg></a>
           <a href="https://wa.me/5493876855489" target="_blank" rel="noopener" aria-label="WhatsApp de Axel Lopez"><svg class="ico"><use href="#i-wa"/></svg></a>
@@ -703,8 +564,9 @@
       <nav class="footer-links" aria-label="Pie de página">
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#apps">Apps a medida</a>
-        <a href="#capacitacion">Capacitación</a>
         <a href="#caeia">CAEIA</a>
+        <a href="#capacitacion">Capacitación</a>
+        <a href="#seminarios">Seminarios</a>
         <a href="#contacto">Contacto</a>
       </nav>
 
@@ -721,6 +583,8 @@
     <div class="vm-frame" id="vmFrame"></div>
   </dialog>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=9"></script>
+  <!-- Globo 3D (Three.js empaquetado, ver src/globe3d.js). Si no carga o no hay WebGL, queda el globo 2D de script.js. -->
+  <script type="module" src="public/js/globe3d.js"></script>
 </body>
 </html>

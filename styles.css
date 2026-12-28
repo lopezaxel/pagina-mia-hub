@@ -45,6 +45,8 @@
   --cut: clamp(26px, 4.2vw, 68px);
   --nav-h: 68px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --e-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --e-soft: cubic-bezier(0.25, 0.8, 0.3, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -200,11 +202,11 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
   min-height: 100svh; display: flex; align-items: center;
-  padding: calc(var(--nav-h) + 3rem) 0 calc(var(--cut) + 7rem);
+  /* Pantalla completa y bordes rectos: el título queda centrado sobre el globo. */
+  padding: calc(var(--nav-h) + 1rem) 0 3rem;
   background: radial-gradient(120% 80% at 80% 110%, #5d0a10 0%, rgba(93, 10, 16, 0) 60%), var(--ink);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--cut)));
 }
-.hero-glow { position: absolute; inset: 0; z-index: -3; background: radial-gradient(40% 50% at 78% 45%, rgba(225, 29, 38, 0.28), transparent 70%); }
+.hero-glow { position: absolute; inset: 0; z-index: -3; background: radial-gradient(38% 52% at 75% 53%, rgba(225, 29, 38, 0.2), transparent 70%); }
 .hero-grid { position: relative; }
 .hero-copy { position: relative; z-index: 2; max-width: 660px; }
 .hero-title {
@@ -213,36 +215,21 @@ h1, h2, h3, h4, p, figure { margin: 0; }
   margin: 1.3rem 0 1.5rem;
 }
 
-/* ---- Retrato del hero: capas a distinta profundidad ---- */
-.hero-art {
-  --px: 0; --py: 0;
-  position: absolute; z-index: 0; pointer-events: none;
-  /* Grande y apoyada a la derecha: el tercio izquierdo de la imagen es negro y queda bajo el texto. */
-  right: -6vw; top: 54%; transform: translateY(-50%);
-  width: min(78vw, 125svh, 1400px); aspect-ratio: 1;
-  perspective: 1200px;
-  /* El fondo de la imagen es negro puro: con "screen" desaparece contra el hero.
-     Va acá (y no más adentro) porque este contenedor ya es un contexto de apilado. */
-  mix-blend-mode: screen;
+/* ---- Globo del hero: canvas que cubre todo el hero; script.js dibuja el globo a la derecha ---- */
+.hero-globe { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; pointer-events: none; transform-origin: 50% 70%; }
+/* Con el globo 3D andando, el 2D (respaldo) se esconde. */
+.globe-3d #heroGlobe { display: none; }
+/* Texto centrado sobre el globo, como una portada. Una sombra suave detrás del bloque (no un velo en todo el hero)
+   oscurece los puntos justo donde va la letra. */
+.hero-copy { margin-inline: auto; text-align: center; max-width: 980px; }
+.hero-copy::before {
+  content: ''; position: absolute; z-index: -1; inset: -8% -14%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(8, 3, 4, 0.62), rgba(8, 3, 4, 0.38) 55%, rgba(8, 3, 4, 0) 100%);
 }
-/* Notebooks chicas: el texto ocupa más ancho, así que la escena se corre a la derecha para no quedar detrás del párrafo. */
-@media (min-width: 861px) and (max-width: 1200px) { .hero-art { right: -11vw; width: min(74vw, 125svh); } }
-.art-float { position: absolute; inset: 0; animation: bob 8s ease-in-out infinite; }
-.art-stage {
-  position: absolute; inset: 0; overflow: hidden; will-change: transform;
-  /* La escena llega hasta los bordes (escritorio, ventanas): se funde para que no se vea el cuadrado. */
-  -webkit-mask-image: linear-gradient(to right, transparent 8%, #000 34%, #000 94%, transparent 100%), linear-gradient(to bottom, transparent 2%, #000 16%, #000 76%, transparent 96%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent 8%, #000 34%, #000 94%, transparent 100%), linear-gradient(to bottom, transparent 2%, #000 16%, #000 76%, transparent 96%);
-  mask-composite: intersect;
-  transform: translate3d(calc(var(--px) * 14px), calc(var(--py) * 10px), 0) rotateY(calc(var(--px) * -3.5deg)) rotateX(calc(var(--py) * 2.5deg));
-}
-.art-img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.art-core { position: absolute; left: 70.6%; top: 60.4%; border-radius: 50%; mix-blend-mode: screen; transform: translate(-50%, -50%); }
-.art-core { width: 20%; aspect-ratio: 1; background: radial-gradient(circle, rgba(255, 70, 50, 0.55) 0%, rgba(255, 40, 30, 0.18) 38%, transparent 68%); animation: core 3.2s ease-in-out infinite; }
-.art-sparks { position: absolute; inset: 0; width: 100%; height: 100%; transform: translate3d(calc(var(--px) * 26px), calc(var(--py) * 18px), 0); }
-@keyframes bob { 50% { transform: translateY(-12px); } }
-@keyframes core { 50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.6; } }
+.hero-copy .hero-title { margin-inline: auto; font-size: clamp(2.8rem, 6.4vw, 6.2rem); text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6); }
+.hero-copy .hero-lead { margin-inline: auto; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8); }
+.hero-copy .hero-cta, .hero-copy .hero-nums { justify-content: center; }
+.hero-copy .hero-nums { max-width: 640px; margin-inline: auto; }
 .hero-title .line { display: block; overflow: hidden; padding-block: 0.04em; }
 .hero-title .line > span { display: block; }
 /* En escritorio cada línea del título es una sola línea. Con la tipografía de reemplazo (más ancha) se partían en dos,
@@ -265,15 +252,6 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 .hero-num span { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); }
 
 /* Banda inclinada */
-.band {
-  position: absolute; z-index: 6; left: -4%; width: 108%; bottom: calc(var(--cut) * 0.35);
-  transform: rotate(-1.6deg); background: var(--red); color: var(--ink);
-  overflow: hidden; border-block: 3px solid var(--ink);
-}
-.band-track { display: flex; align-items: center; gap: 2rem; width: max-content; padding: 0.8rem 2rem 0.8rem 0; animation: band 32s linear infinite; }
-.band-track span { font-family: var(--font-display); font-weight: 900; font-size: clamp(1.4rem, 2.8vw, 2.2rem); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
-.band-track .ico { width: 1.1rem; height: 1.1rem; color: var(--ink); }
-@keyframes band { to { transform: translateX(-50%); } }
 
 /* ============================ SECCIONES ============================ */
 .sec { position: relative; padding-block: clamp(5rem, 9vw, 8rem); }
@@ -292,7 +270,7 @@ h1, h2, h3, h4, p, figure { margin: 0; }
   padding-top: calc(var(--cut) + clamp(5rem, 9vw, 8rem));
   clip-path: polygon(0 0, 100% var(--cut), 100% 100%, 0 100%);
 }
-#sobre-mi { padding-top: calc(var(--cut) + 8rem); }
+#sobre-mi { padding-block: clamp(5rem, 9vw, 8rem); }
 
 /* ============================ SOBRE MÍ ============================ */
 .about { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
@@ -670,20 +648,45 @@ h1, h2, h3, h4, p, figure { margin: 0; }
   [data-reveal].revealed { transition-property: opacity, transform, border-color, background-color, color, box-shadow; transition-duration: 0.4s; transition-delay: 0s; }
   /* Red de seguridad: si script.js no llega a ejecutarse (no agrega .js-ready), el contenido aparece a los 3 s en vez de quedar invisible. */
   html:not(.js-ready) [data-reveal] { animation: reveal-failsafe 0.01s 3s forwards; }
-  .hero-title .line > span { transform: translateY(110%); animation: rise 1s var(--ease) forwards; }
-  .hero-title .line:nth-child(1) > span { animation-delay: 0.15s; }
-  .hero-title .line:nth-child(2) > span { animation-delay: 0.28s; }
-  .hero-title .line:nth-child(3) > span { animation-delay: 0.42s; }
-  .hero-title .line:nth-child(4) > span { animation-delay: 0.56s; }
-  .hero-copy > *:not(.hero-title) { opacity: 0; animation: fadeup 0.9s var(--ease) forwards; animation-delay: 0.6s; }
-  .hero-copy > .hero-lead { animation-delay: 0.7s; }
-  .hero-copy > .hero-cta { animation-delay: 0.8s; }
-  .hero-copy > .hero-proof { animation-delay: 0.95s; }
-  .hero-copy > .chip { animation-delay: 0.05s; }
+  /* Entrada del hero: una sola vez al cargar. El título sube línea por línea desde su ranura, el párrafo se enfoca,
+     los botones se acomodan con un rebote chico y el globo aparece detrás. Se anima translate/scale (no transform)
+     para no pisar el imán de los botones cuando la entrada termina. */
+  .hero-title .line > span { transform: translateY(110%); animation: rise 1.05s var(--e-reveal) both; }
+  .hero-title .line:nth-child(1) > span { animation-delay: 0.12s; }
+  .hero-title .line:nth-child(2) > span { animation-delay: 0.22s; }
+  .hero-title .line:nth-child(3) > span { animation-delay: 0.32s; }
+  .hero-title .line:nth-child(4) > span { animation-delay: 0.42s; }
+  .hero-copy > .chip { animation: liftIn 0.55s var(--e-soft) 0.5s both; }
+  .hero-lead { animation: focusIn 0.85s var(--e-reveal) 0.62s both; }
+  .hero-cta .btn { animation: pillIn 0.7s var(--e-reveal) 0.9s both; }
+  .hero-cta .btn + .btn { animation-delay: 0.97s; }
+  .hero-nums { animation: liftIn 0.7s var(--e-soft) 1.05s both; }
+  .nav-logo { animation: liftIn 0.62s var(--e-soft) 0.46s both; }
+  .nav-toggle { animation: pillIn 0.55s var(--e-soft) 0.68s both; }
+  .hero-globe { animation: globeIn 1.9s var(--e-reveal) 0.1s both; }
+}
+@media (scripting: enabled) and (min-width: 861px) {
+  .nav-links a { animation: liftIn 0.55s var(--e-soft) both; }
+  .nav-links a:nth-child(1) { animation-delay: 0.54s; }
+  .nav-links a:nth-child(2) { animation-delay: 0.585s; }
+  .nav-links a:nth-child(3) { animation-delay: 0.63s; }
+  .nav-links a:nth-child(4) { animation-delay: 0.675s; }
+  .nav-links a:nth-child(5) { animation: pillIn 0.55s var(--e-soft) 0.73s both; }
+}
+@media (scripting: enabled) and (max-width: 860px) {
+  /* En celular, el mismo lenguaje pero más contenido: sin el desenfoque. */
+  .hero-lead { animation-name: liftIn; }
+  .hero-title .line > span { animation-duration: 0.92s; }
+  .hero-cta .btn { animation-delay: 0.84s; }
+  .hero-cta .btn + .btn { animation-delay: 0.9s; }
 }
 @keyframes reveal-failsafe { to { opacity: 1; transform: none; } }
 @keyframes rise { to { transform: none; } }
 @keyframes fadeup { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes liftIn { from { opacity: 0; translate: 0 9px; } to { opacity: 1; translate: none; } }
+@keyframes focusIn { from { opacity: 0; translate: 0 14px; filter: blur(4px); } to { opacity: 1; translate: none; filter: none; } }
+@keyframes pillIn { from { opacity: 0; translate: 0 8px; scale: 0.972; } to { opacity: 1; translate: none; scale: none; } }
+@keyframes globeIn { from { opacity: 0; scale: 0.94; } to { opacity: 1; scale: none; } }
 
 /* Con data-reveal, el transform de la entrada (translateY → none) manda hasta que la tarjeta se revela; recién ahí entra el tilt. */
 .tilt:not([data-reveal]), .tilt.in { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
@@ -695,7 +698,6 @@ h1, h2, h3, h4, p, figure { margin: 0; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
   .hero-title .line > span, .hero-copy > * { opacity: 1 !important; transform: none !important; }
   .reel { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
-  .band-track { animation: none; }
 }
 
 /* ============================ RESPONSIVE ============================ */
@@ -706,19 +708,8 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 }
 
 @media (max-width: 860px) {
-  /* En celular el retrato es un bloque arriba del título, a sangre, no un fondo. */
-  .hero { flex-direction: column; align-items: stretch; justify-content: flex-start; padding: var(--nav-h) 0 calc(var(--cut) + 6rem); }
+  .hero { flex-direction: column; align-items: stretch; justify-content: center; padding: var(--nav-h) 0 3rem; }
   .hero-copy { max-width: none; }
-  .hero-art {
-    position: relative; order: -1; right: auto; top: auto; transform: none;
-    /* La escena ocupa los dos tercios derechos de la imagen: se agranda y se corre a la izquierda
-       para que Axel y el androide llenen el ancho; el techo y el escritorio quedan bajo el fundido. */
-    width: 140%; max-width: none; margin: -20vw 0 -24vw -34%;
-  }
-  .art-stage {
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 30%, #000 94%, transparent 100%), linear-gradient(to bottom, transparent 8%, #000 26%, #000 70%, transparent 88%);
-    mask-image: linear-gradient(to right, transparent 0, #000 30%, #000 94%, transparent 100%), linear-gradient(to bottom, transparent 8%, #000 26%, #000 70%, transparent 88%);
-  }
 
   .nav-toggle { display: flex; }
   .nav-links {
@@ -755,7 +746,6 @@ h1, h2, h3, h4, p, figure { margin: 0; }
   .stats b { min-width: 4.6ch; }
   .hero-cta .btn { width: 100%; }
   .sec-cta .btn { width: 100%; }
-  .band-track span { font-size: 1.3rem; }
   /* Tarjetas de contacto más compactas: el mail entra en una sola línea en vez de cortarse a mitad de palabra. */
   .c-card { gap: 0.9rem; padding: 1.3rem 1.1rem; }
   .c-card--mail .c-arrow { display: none; }
@@ -792,7 +782,7 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 /* Que los hijos queden sobre la textura */
 /* Excepto las capas decorativas que ya son position:absolute (brillos y retrato del hero): si no, esta regla las vuelve
    "relative", entran al flujo, achican el contenido y el título del hero queda pegado al borde. */
-.sec--ink > :not(.why-glow):not(.pick-glow), #hero > :not(.hero-art):not(.hero-glow) { position: relative; z-index: 1; }
+.sec--ink > :not(.why-glow):not(.pick-glow), #hero > :not(.hero-globe):not(.hero-glow) { position: relative; z-index: 1; }
 
 /* ============================ FORMATOS DE CAPACITACIÓN ============================ */
 .formats {
@@ -1043,4 +1033,180 @@ h1, h2, h3, h4, p, figure { margin: 0; }
   .pick-hand-clip { order: 2; position: relative; left: auto; width: auto; top: auto; bottom: auto; margin: 0.2rem calc(var(--gutter) * -1) 0; height: clamp(250px, 72vw, 340px);
     -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 100%); mask-image: linear-gradient(to bottom, #000 68%, transparent 100%); }
   .pick-hand { --hw: 84vw; left: -9vw; }
+}
+
+/* ==========================================================================
+   HISTORIA AL SCROLLEAR: seis momentos
+   Cada momento con frase propia (.moment) tiene un escenario fijo (.moment-pin) y una sección más alta que la pantalla:
+   el JS escribe --p (0 a 1) según cuánto se scrolleó dentro. Sin JS o con movimiento reducido --p queda en 1
+   y se ve el estado final, sin scroll extra.
+   ========================================================================== */
+.moment { --p: 1; position: relative; background: var(--ink); }
+.moment-pin { position: sticky; top: 0; height: 100svh; display: flex; overflow: hidden; }
+.moment-inner { position: relative; z-index: 2; }
+.moment-title {
+  font-family: var(--font-display); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(3rem, 8.4vw, 8rem); line-height: 0.9; letter-spacing: -0.01em; text-wrap: balance;
+}
+.moment-title > span { display: block; }
+.moment-title em { font-style: normal; color: var(--red-hot); }
+.moment-title--md { font-size: clamp(2.5rem, 5.4vw, 5rem); }
+/* El corte diagonal de arriba continúa el de la sección anterior. */
+.cut-top { margin-top: calc(var(--cut) * -1); clip-path: polygon(0 0, 100% var(--cut), 100% 100%, 0 100%); }
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .js-ready .moment--echo { height: 220svh; }
+  .js-ready .moment--focus { height: 260svh; } /* el pico: el tramo más largo de la página */
+}
+
+/* ---- 2 · Tareas: "las mismas tareas" se copia hacia abajo mientras bajás y después la IA las junta ---- */
+.moment--echo {
+  /* --e: cuánto se despliegan las copias (sube y después vuelve a cero). --a: aparece la respuesta. */
+  --e: min(clamp(0, calc((var(--p) - 0.08) / 0.36), 1), clamp(0, calc((0.8 - var(--p)) / 0.16), 1));
+  --a: clamp(0, calc((var(--p) - 0.7) / 0.14), 1);
+}
+.moment--echo .moment-pin { align-items: flex-start; padding-top: calc(var(--nav-h) + 15svh); }
+.moment--echo .moment-inner { text-align: center; }
+.echo-lead { color: var(--text); }
+/* Una sola línea: si se partiera, las copias se pisarían. Cada copia baja su propia altura (100 %). */
+.echo { position: relative; color: var(--red-hot); white-space: nowrap; font-size: min(1em, 10.4vw); }
+.echo-line { position: relative; z-index: 1; display: block; }
+.echo-ghost {
+  position: absolute; inset: 0; color: transparent; -webkit-text-stroke: 1.5px rgba(255, 59, 46, 0.6);
+  transform: translateY(calc(var(--k) * var(--e) * 92%));
+  opacity: calc(var(--e) * (1 - var(--k) * 0.16));
+}
+.echo-ghost:nth-child(2) { --k: 1; } .echo-ghost:nth-child(3) { --k: 2; } .echo-ghost:nth-child(4) { --k: 3; }
+.echo-ghost:nth-child(5) { --k: 4; } .echo-ghost:nth-child(6) { --k: 5; }
+.moment-after {
+  margin-top: clamp(1.6rem, 4vw, 3rem); font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(1.7rem, 3.4vw, 3rem); line-height: 1; letter-spacing: 0.01em; color: var(--text);
+  opacity: var(--a); transform: translateY(calc((1 - var(--a)) * 28px));
+}
+.moment-after em { font-style: normal; color: #fff; background: var(--red); padding: 0 0.18em; }
+
+/* ---- 3 · Apps: el escenario queda fijo y las demos pasan de costado (solo escritorio con altura suficiente) ---- */
+.apps-pan { position: relative; background: var(--ink); }
+.pan-pin { position: relative; padding: calc(var(--cut) + 4.5rem) 0 2.5rem; }
+.pan-head { position: relative; z-index: 1; }
+.pan-head .lead { margin-top: 1.1rem; max-width: 46ch; color: var(--text-dim); }
+.pan-viewport { position: relative; margin-top: clamp(1.6rem, 3.5vh, 2.6rem); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.pan-viewport::-webkit-scrollbar { display: none; }
+.pan-track { display: flex; gap: 1.2rem; width: max-content; padding: 0.4rem max(var(--gutter), calc((100vw - var(--max)) / 2)) 1.2rem; }
+.pan-track > .p-card { flex: none; width: min(82vw, clamp(300px, 29vw, 410px)); scroll-snap-align: center; }
+.pan-track .p-media { aspect-ratio: 16 / 9; flex: none; }
+.pan-track .p-body { padding: 1.15rem 1.3rem 1.35rem; gap: 0.5rem; }
+.pan-track .p-body p { font-size: 0.92rem; }
+.apps-pan.is-pinned .pan-pin { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: var(--nav-h) 0 1rem; overflow: hidden; }
+.apps-pan.is-pinned .pan-viewport { overflow: hidden; scroll-snap-type: none; }
+.apps-pan.is-pinned .pan-track { will-change: transform; }
+.apps-tail { background: var(--ink); padding: 1rem 0 calc(var(--cut) + clamp(4rem, 7vw, 5.5rem)); }
+
+/* CAEIA como una app más, con portada tipográfica propia */
+.cc-media { position: relative; aspect-ratio: 16 / 9; display: grid; place-content: center; justify-items: center; gap: 0.35rem; overflow: hidden;
+  background: radial-gradient(70% 90% at 50% 110%, rgba(255, 59, 46, 0.55), transparent 70%), linear-gradient(160deg, #2a0b0d, #0f0808); }
+.cc-media b { font-family: var(--font-display); font-weight: 900; font-size: clamp(3.4rem, 5vw, 4.6rem); line-height: 0.9; letter-spacing: 0.06em; color: #fff; }
+.cc-sub { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.75); }
+.cc-badge { position: absolute; top: 0.9rem; left: 0.9rem; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.7rem; border-radius: 999px;
+  background: var(--red); color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.cc-badge .ico { width: 0.85rem; height: 0.85rem; fill: currentColor; stroke: none; }
+.cc-link { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.cc-link:hover { color: var(--red-hot); }
+.cc-link .ico { width: 1rem; height: 1rem; }
+.cc-card .pill { margin-top: 0.2rem; }
+
+/* ---- 4 · Equipo: la frase entra con un barrido, línea por línea ---- */
+#capacitacion .moment-title { color: #fff; }
+#capacitacion .moment-title em { color: var(--ink); }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .js-ready .wipe > span { clip-path: inset(-0.1em 100% -0.1em 0); transition: clip-path 1.1s var(--ease); }
+  .js-ready .wipe > span + span { transition-delay: 0.28s; }
+  .js-ready .wipe.in > span { clip-path: inset(-0.1em 0 -0.1em 0); }
+}
+
+/* ---- 5 · Seminarios: la foto desenfocada se enfoca y se acerca mientras bajás (el pico) ---- */
+.moment--focus {
+  --b: clamp(0, calc((var(--p) - 0.12) / 0.5), 1);  /* foco */
+  --t: clamp(0, calc((var(--p) - 0.06) / 0.22), 1); /* segunda línea */
+}
+.focus-media { position: absolute; inset: 0; }
+.focus-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.focus-sharp { transform: scale(calc(1.14 - 0.14 * var(--b))); }
+.focus-blur { transform: scale(1.14); opacity: calc(1 - var(--b)); }
+/* Axel queda a la izquierda con luz propia (viene así de la imagen); el texto va a la derecha y se oscurece solo esa zona. */
+.focus-sharp, .focus-blur { object-position: 30% 50%; }
+/* Fotos que se alternan: fundido lento entre una y otra. */
+.focus-sharp { opacity: 0; transition: opacity 1.6s ease; }
+.focus-sharp.is-active { opacity: 1; }
+/* En estas dos Axel está más al centro: se amplían hacia la izquierda (origen a la derecha) para alejarlo del título. */
+@media (min-width: 861px) { .focus-sharp.fs-2, .focus-sharp.fs-3 { transform-origin: 100% 50%; scale: 1.2; } }
+.focus-shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to left, rgba(11, 7, 7, 0.9) 0%, rgba(11, 7, 7, 0.72) 30%, rgba(11, 7, 7, 0.2) 55%, rgba(11, 7, 7, 0) 66%),
+              linear-gradient(to top, rgba(11, 7, 7, 0.75) 0%, rgba(11, 7, 7, 0) 30%); }
+.moment--focus .moment-pin { align-items: center; }
+.moment--focus .moment-inner { display: flex; justify-content: flex-end; padding-top: var(--nav-h); }
+.moment--focus .moment-title { max-width: 11ch; text-align: right; font-size: clamp(3rem, 7vw, 7.2rem);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75), 0 2px 4px rgba(0, 0, 0, 0.6); }
+.moment--focus .f2 { opacity: var(--t); transform: translateY(calc((1 - var(--t)) * 0.4em)); }
+#seminarios .h3 { margin-bottom: 0.4rem; }
+
+/* ---- 6 · Cierre ---- */
+.cierre .contact-title { font-size: min(14.5vw, 12.5rem); margin-bottom: 1.2rem; color: #fff; }
+.cierre .contact-title span { color: var(--red-hot); }
+.cierre .lead { color: var(--text-dim); }
+.cierre-mail { margin-top: clamp(2rem, 4vw, 3rem); text-align: center; color: var(--text-dim); font-size: 0.95rem; }
+.cierre-mail a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.cierre .pick-go { width: 1.9rem; height: 1.9rem; }
+
+@media (max-width: 860px) {
+  .moment--echo .moment-pin { padding-top: calc(var(--nav-h) + 6svh); }
+  /* Celular: la foto se recorta para que Axel quede en cuadro y el texto pasa abajo, sobre una sombra desde el pie. */
+  .focus-sharp, .focus-blur { object-position: 24% 50%; }
+  .focus-sharp.fs-2 { object-position: 41% 50%; }
+  .focus-sharp.fs-3 { object-position: 43% 50%; }
+  .focus-shade { background: linear-gradient(to top, rgba(11, 7, 7, 0.95) 0%, rgba(11, 7, 7, 0.75) 30%, rgba(11, 7, 7, 0) 58%); }
+  .moment--focus .moment-pin { align-items: flex-end; }
+  .moment--focus .moment-inner { justify-content: flex-start; padding-bottom: calc(var(--cut) + 7svh); }
+  .moment--focus .moment-title { max-width: none; text-align: left; font-size: clamp(2.6rem, 11vw, 4rem); }
+}
+
+/* ==========================================================================
+   MENOS TEXTO, MÁS PRUEBA: cada momento se responde con fotos y demos
+   ========================================================================== */
+/* ---- 4 · Equipo: tira de fotos de clases ---- */
+.proof-row { display: grid; grid-template-columns: 0.8fr 1.1fr 1.1fr; gap: 1rem; margin-top: clamp(2.2rem, 5vw, 3.6rem); }
+.proof { position: relative; margin: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 3.4; border: 4px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 30px 50px -30px rgba(0, 0, 0, 0.8); }
+.proof img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+.proof--tall img { object-position: 50% 35%; }
+.proof:hover img { transform: scale(1.05); }
+.proof figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.4rem 1rem 0.9rem;
+  background: linear-gradient(to top, rgba(11, 7, 7, 0.85), rgba(11, 7, 7, 0));
+  font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.15rem, 1.7vw, 1.45rem); line-height: 1; color: #fff; }
+.offer-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 900px; margin: clamp(1.8rem, 4vw, 2.6rem) auto 0; }
+.offer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem 1.4rem; border-radius: 16px;
+  background: var(--ink); color: #fff; box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.9); transition: transform 0.35s var(--ease), background 0.25s; }
+.offer:hover { background: #000; }
+.offer b { display: block; font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: 1.45rem; line-height: 1; }
+.offer small { display: block; margin-top: 0.3rem; font-size: 0.88rem; color: var(--text-dim); }
+.offer .ico { width: 1.7rem; height: 1.7rem; color: var(--red-hot); }
+
+/* ---- 5 · Seminarios: los tres públicos, cada uno con su foto ---- */
+.aud-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(2rem, 4vw, 3rem); }
+.aud-tile { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); }
+.aud-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+.aud-tile:hover img, .aud-tile:focus-visible img { transform: scale(1.06); }
+.aud-label { position: absolute; left: 0; right: 0; bottom: 0; padding: 3rem 1.1rem 1rem; background: linear-gradient(to top, rgba(11, 7, 7, 0.92), rgba(11, 7, 7, 0)); }
+.aud-label b { display: block; font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.5rem, 2.3vw, 2rem); line-height: 1; color: #fff; }
+.aud-label small { display: block; margin-top: 0.25rem; font-size: 0.85rem; font-weight: 600; color: var(--red-hot); }
+#seminarios .sem-facts { margin-top: 0; }
+.police-head .h3 { margin-top: 0.9rem; }
+
+/* ---- 2 · Tareas: el chip ocupa el lugar que antes tenía la lista ---- */
+.why-head .why-title { margin-bottom: 1.6rem; }
+
+@media (max-width: 860px) {
+  .proof-row { grid-template-columns: 1fr 1fr; }
+  .proof--tall { grid-row: span 2; aspect-ratio: auto; }
+  .offer-row, .aud-tiles { grid-template-columns: 1fr; }
 }

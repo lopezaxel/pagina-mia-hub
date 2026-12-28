@@ -6,3 +6,6 @@ dist/
 
 # Material original pesado: el sitio usa las versiones optimizadas de public/assets/opt/
 public/assets/misc/
+
+# Dependencias (Three.js y esbuild solo arman public/js/globe3d.js)
+node_modules/

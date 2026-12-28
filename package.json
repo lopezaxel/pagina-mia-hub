@@ -1,0 +1,14 @@
+{
+  "name": "niki-software-landing",
+  "private": true,
+  "type": "module",
+  "description": "Landing de NIKI Software. El sitio es estático; Three.js solo se usa para armar el globo 3D del hero.",
+  "scripts": {
+    "globe": "esbuild src/globe3d.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=public/js/globe3d.js",
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}
